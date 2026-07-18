@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="branding/icon-1024.png" width="128" alt="DropTags icon">
   <h1>DropTags</h1>
   <p><b>Clean floating labels for dropped items — small caps name, stack count, smart merging. Zero setup.</b></p>
   <p><a href="https://www.spigotmc.org/resources/137156/">SpigotMC page</a></p>
