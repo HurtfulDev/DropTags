@@ -5,6 +5,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public final class DropTagsPlugin extends JavaPlugin {
 
@@ -54,6 +56,24 @@ public final class DropTagsPlugin extends JavaPlugin {
                 LABEL_SYNC_PERIOD_TICKS, LABEL_SYNC_PERIOD_TICKS);
         getServer().getScheduler().runTaskTimerAsynchronously(this, this::runUpdateCheck,
                 20L, UPDATE_CHECK_PERIOD_TICKS);
+
+        warnIfJarMisnamed();
+    }
+
+    /**
+     * Self-updates replace the jar's contents but cannot rename the file
+     * (Bukkit's update folder matches by name; Windows locks the running
+     * jar), so a version baked into the file name goes stale. Point it out
+     * once so nobody trusts a lying file name.
+     */
+    private void warnIfJarMisnamed() {
+        String fileName = pluginJar().getName();
+        Matcher versionInName = Pattern.compile("\\d+(?:\\.\\d+)+").matcher(fileName);
+        if (versionInName.find() && !versionInName.group().equals(getPluginMeta().getVersion())) {
+            getLogger().info("This jar is named '" + fileName + "' but is actually v"
+                    + getPluginMeta().getVersion() + " (self-updates keep the original file name)."
+                    + " Rename it to DropTags.jar while the server is stopped and the name will stay accurate.");
+        }
     }
 
     @Override

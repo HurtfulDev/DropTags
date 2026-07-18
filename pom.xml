@@ -6,7 +6,7 @@
 
     <groupId>me.hurtful</groupId>
     <artifactId>droptags</artifactId>
-    <version>1.4</version>
+    <version>1.5</version>
     <packaging>jar</packaging>
 
     <name>DropTags</name>
@@ -19,7 +19,10 @@
 
     <build>
         <defaultGoal>clean package</defaultGoal>
-        <finalName>DropTags-${project.version}</finalName>
+        <!-- Versionless on purpose: Bukkit's update folder swaps jars by file
+             name and Windows locks the running jar, so a version in the file
+             name goes stale after the first self-update. -->
+        <finalName>DropTags</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
