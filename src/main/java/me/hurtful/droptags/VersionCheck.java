@@ -40,7 +40,7 @@ final class VersionCheck {
      * latest release is treated as the canonical newest version. Empty
      * disables the GitHub source and the checker uses Spigot alone.
      */
-    static final String GITHUB_REPO = "";
+    static final String GITHUB_REPO = "HurtfulDev/DropTags";
 
     enum Remote { DISABLED, FAILED, CHECKED }
 
