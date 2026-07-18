@@ -1,0 +1,63 @@
+# ------------------------------------------------------------------
+#  DropTags - floating labels above dropped items
+# ------------------------------------------------------------------
+
+# Master switch for the whole plugin (labels and merging). Players can
+# hide labels just for themselves with /droptags toggle.
+enabled: true
+
+# The label shown above a dropped stack of 2 or more items.
+# Placeholders:
+#   <name>  - the item name, converted to small caps
+#   <count> - the stack size
+# Full MiniMessage styling is supported (colors, gradients, ...).
+format: "<gradient:#ffd75e:#ffab2e><name></gradient> <dark_gray>[<white>x<count></white>]</dark_gray>"
+
+# The label for single items, used while show-count-only-when-stacked
+# is true. No count, just the name.
+format-single: "<gradient:#ffd75e:#ffab2e><name></gradient>"
+
+# When true, single items use format-single and the count only appears
+# for stacks of 2 or more. When false, every drop uses the main format.
+show-count-only-when-stacked: true
+
+# Fallback color for any part of the label the format itself does not
+# color. Named colors (white, gold, aqua, ...) or hex ("#7df9ff").
+color: white
+
+# Items dropped in these worlds never get a label.
+blacklisted-worlds: []
+# blacklisted-worlds:
+#   - world_nether
+#   - minigame_lobby
+
+# These materials never get a label. Handy for high-volume junk drops.
+blacklisted-materials: []
+# blacklisted-materials:
+#   - COBBLESTONE
+#   - ROTTEN_FLESH
+
+# ------------------------------------------------------------------
+#  Stack merging
+# ------------------------------------------------------------------
+
+# Vanilla only combines drops that practically touch. This pulls
+# matching stacks lying within "radius" blocks of each other into one
+# labeled pile. Never goes above the item's normal max stack size, and
+# never touches drops that another plugin has named.
+merge:
+  enabled: true
+  radius: 2.5
+
+# ------------------------------------------------------------------
+#  Update checking
+# ------------------------------------------------------------------
+
+update-check:
+  # Check SpigotMC for new releases (on startup, every 6 hours, and
+  # whenever /droptags version runs).
+  enabled: true
+
+  # Tell admins (anyone with droptags.version) about pending updates
+  # when they join.
+  notify-on-join: true

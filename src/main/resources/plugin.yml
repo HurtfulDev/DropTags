@@ -1,0 +1,29 @@
+name: DropTags
+version: '${project.version}'
+main: me.hurtful.droptags.DropTagsPlugin
+api-version: '1.21'
+description: Floating stack-count labels above dropped items, in small caps.
+author: hurtful
+
+commands:
+  droptags:
+    description: Manage the DropTags plugin.
+    usage: /droptags help
+    aliases: [dt]
+
+permissions:
+  droptags.help:
+    description: Allows viewing the DropTags help menu.
+    default: true
+  droptags.toggle:
+    description: Allows hiding drop labels for yourself.
+    default: true
+  droptags.version:
+    description: Allows checking the DropTags version and update status.
+    default: op
+  droptags.update:
+    description: Allows downloading the latest DropTags release into the update folder.
+    default: op
+  droptags.reload:
+    description: Allows reloading the DropTags configuration.
+    default: op
